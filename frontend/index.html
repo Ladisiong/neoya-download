@@ -188,23 +188,18 @@
   <div class="modal" role="dialog" aria-modal="true">
     <button class="x" id="modalClose" aria-label="닫기" aria-label="닫기">×</button>
     <h2>무료 회원가입하고 전체 받기</h2>
-    <p class="sub">이메일과 간단한 2가지만 남기면 <b>전 과목·전 단원 자료를 100% 무료</b>로 받으실 수 있어요. 매주 새 단원도 계속 열립니다.</p>
+    <p class="sub">이메일만 남기면 <b>지금 올라와 있는 자료를 모두 무료</b>로 받으실 수 있어요. 관심 과목은 비워 두어도 됩니다.</p>
     <label for="fEmail">이메일</label>
     <input type="email" id="fEmail" placeholder="you@example.com" autocomplete="email" />
-    <label for="fGrade">학년</label>
-    <select id="fGrade">
-      <option value="">선택해 주세요</option>
-      <option>고1</option><option>고2</option><option>고3</option><option>N수생</option><option>학부모·기타</option>
-    </select>
-    <label for="fInterest">관심 영역</label>
+    <label for="fInterest">관심 과목</label>
     <select id="fInterest">
       <option value="">선택해 주세요</option>
       <option>국어</option><option>수학</option><option>영어</option><option>사탐</option><option>과탐</option><option>한국사</option><option>통합사회</option><option>통합과학</option>
     </select>
-    <label class="agree"><input type="checkbox" id="fAgree" /><span>개인정보(이메일·학년·관심영역) 수집·이용에 동의합니다. 수집 정보는 <b>자료 제공·학습 안내 목적</b>으로만 사용되며 제3자에게 제공하지 않습니다.</span></label>
+    <label class="agree"><input type="checkbox" id="fAgree" /><span>개인정보(이메일·관심 과목) 수집·이용에 동의합니다. 수집 정보는 <b>자료 제공 목적</b>으로만 사용되며 제3자에게 제공하지 않습니다. 보관 기간: 등록한 날부터 1년. 그 전에 삭제를 원하시면 hello@neoya.kr로 알려 주세요. 지체 없이 지웁니다. 동의하지 않을 수 있습니다. 동의하지 않으면 등록 후 받는 자료는 이용할 수 없습니다.</span></label>
     <div class="err" id="fErr"></div>
     <button class="submit" id="fSubmit">무료로 전체 받기 →</button>
-    <div class="fine">신청 즉시 자료가 새 창으로 열립니다. 언제든 수신거부하실 수 있습니다.</div>
+    <div class="fine">신청 즉시 자료가 새 창으로 열립니다.</div>
   </div>
 </div>
 
@@ -220,13 +215,13 @@
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function getLead(){ try{ return JSON.parse(localStorage.getItem(LEAD_KEY)||'null'); }catch(e){ return null; } }
   function saveLead(o){ try{ localStorage.setItem(LEAD_KEY, JSON.stringify(o)); }catch(e){} }
+  (function(){ var l=getLead(); if(l && Object.prototype.hasOwnProperty.call(l,'grade')){ delete l.grade; saveLead(l); } })();
 
   // 리드/다운로드 로그 전송 (fire-and-forget, PII는 본문에만)
   function logLead(email, grade, interest, material){
     try{
       var body = 'action=lead'
         + '&email=' + encodeURIComponent(email||'')
-        + '&grade=' + encodeURIComponent(grade||'')
         + '&interest=' + encodeURIComponent(interest||'')
         + '&material=' + encodeURIComponent(material||'')
         + '&consent=Y'
@@ -236,7 +231,7 @@
       try{
         fetch(SB_LEAD_URL, { method:'POST', credentials:'omit',
           headers:{'Content-Type':'application/json','apikey':SB_ANON,'Authorization':'Bearer '+SB_ANON},
-          body: JSON.stringify({ email:email||'', grade:grade||'', interest:interest||'',
+          body: JSON.stringify({ email:email||'', interest:interest||'',
             material:material||'', consent:'Y', src:'neoya-download',
             ua:(navigator.userAgent||'').slice(0,180) }) });
       }catch(e){}
@@ -352,14 +347,13 @@
 
   document.getElementById('fSubmit').onclick=function(){
     var email=document.getElementById('fEmail').value.trim();
-    var grade=document.getElementById('fGrade').value;
     var interest=document.getElementById('fInterest').value;
     var agree=document.getElementById('fAgree').checked;
     var err=document.getElementById('fErr');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent='올바른 이메일을 입력해 주세요.'; return; }
     if(!agree){ err.textContent='개인정보 수집·이용 동의가 필요합니다.'; return; }
-    logLead(email, grade, interest, pending?pending.mat:'');
-    saveLead({email:email, grade:grade, interest:interest, done:1});
+    logLead(email, '', interest, pending?pending.mat:'');
+    saveLead({email:email, interest:interest, done:1});
     var href = pending?pending.href:null;
     closeModal();
     startDownload(href);
