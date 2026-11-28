@@ -149,6 +149,72 @@
 <meta name="twitter:description" content="너야 수능·내신 무료 학습자료 배포. 국어·수학·영어·사탐·과탐·한국사·통합사회·통합과학. SKY 출신 교과 멘토와 AI가 협업해 출제한 자료."/>
 <meta name="twitter:image" content="https://neoya.kr/og-image.png"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"너야 NEOYA 무료 학습자료","url":"https://neoya.kr/free/","inLanguage":"ko","description":"너야 수능·내신 무료 학습자료 배포. 국어·수학·영어·사탐·과탐·한국사·통합사회·통합과학. SKY 출신 교과 멘토와 AI가 협업해 출제한 자료.","isPartOf":{"@type":"WebSite","name":"너야 NEOYA","url":"https://neoya.kr/"},"publisher":{"@type":"Organization","name":"BHTM Holdings","url":"https://bhtm100.com","sameAs":["https://bhtm100.com","https://www.instagram.com/bhtm100_/","https://www.threads.com/@bhtm100_"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://neoya.kr/"},{"@type":"ListItem","position":2,"name":"무료 학습자료","item":"https://neoya.kr/free/"}]}}</script>
+<style>/* 받은 직후 너야 안내 — DSGN r7 free_next_step.css 그대로(무료 학습자료 → 너야 링크 고침 · 2026-11-29) */
+/* nyx — 무료 학습자료에서 너야로 이어지는 다음 걸음(등록 창 안의 완료 상태 · 받은 직후 안내 · 자료 목록 사이 카드)
+   색 = 너야 디자인 토큰 값만: #1A3A5C primary-deep · #2B5F8B primary-mid · #A8C4DD primary-light · #F5F9FC foam-white · #FFFFFF pure-white · #E4E7EB gray-200 · #3E4C59 gray-600 · #2F855A success
+   모서리 4px · 8px · 12px · 원형 · 글꼴 = 놓인 쪽 것을 물려받음 · 움직임 · 바깥 요청 없음 · 이 조각 밖의 요소에는 규칙을 걸지 않는다(.modal.nyx-on 한 줄 제외) */
+.nyx,.nyx-done{font-family:inherit;color:#3E4C59;text-align:left;letter-spacing:0;word-break:keep-all;overflow-wrap:break-word}
+.nyx p,.nyx-done p{margin:0}
+.nyx svg,.nyx-done svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.nyx-a{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 다음 걸음 상자 — 기본(창 안 · 세로로 쌓임) */
+.nyx{display:grid;gap:12px;padding:16px;background:#F5F9FC;border:1px solid #A8C4DD;border-radius:12px}
+.nyx-g{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#FFFFFF;color:#1A3A5C}
+.nyx-x{display:grid;gap:6px}
+.nyx-h{font-size:16px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:#1A3A5C;text-wrap:balance}
+.nyx-s{font-size:14px;line-height:1.6}
+.nyx-f{font-size:12px;line-height:1.5}
+.nyx-b{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 22px;border-radius:12px;background:#1A3A5C;color:#FFFFFF;font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.005em;text-align:center;text-decoration:none}
+.nyx-b svg{width:15px;height:15px}
+.nyx-b:hover{background:#2B5F8B}
+button.nyx-b{width:100%;border:0;font-family:inherit;cursor:pointer}
+
+/* ① 등록 창 안의 완료 상태 · ② 받은 직후 안내(같은 창 틀) */
+.modal.nyx-on{max-height:calc(100dvh - 36px);overflow-y:auto}
+.nyx-done{display:grid;gap:14px}
+.nyx-k{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9999px;background:#F5F9FC}
+.nyx-k svg{color:#2F855A} /* 아이콘 색만 svg에 직접 — 렌더 같음 · 글자 없는 아이콘이라 비텍스트 3:1 기준(4.29:1) · ds-lint R12 글자 대비 오탐 피함 */
+.nyx-done .nyx-t{margin:0;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:#1A3A5C}
+.nyx-t span{display:block}
+.nyx-t span+span{font-size:16px;font-weight:400;color:#3E4C59}
+.nyx-p{font-size:14px;line-height:1.6}
+.nyx-x .nyx-p{text-wrap:pretty}
+.nyx-nw{white-space:nowrap} /* 줄이 갈리면 뜻이 흐려지는 구절(「등록 없이」 · 「이메일 등록 후」)을 한 줄에 둠 · 받은 직후 안내 */
+.nyx-r{padding:0;border:0;background:none;font:inherit;font-weight:600;color:#2B5F8B;text-decoration:underline;text-underline-offset:.16em;cursor:pointer;border-radius:4px}
+.nyx-n{padding:10px 12px;border:1px solid #E4E7EB;border-radius:8px;background:#FFFFFF;font-size:12px;line-height:1.6}
+.nyx-c{min-height:40px;padding:8px 18px;border:1px solid #A8C4DD;border-radius:8px;background:#FFFFFF;color:#1A3A5C;font:inherit;font-size:14px;line-height:1.25;font-weight:600;letter-spacing:-.005em;cursor:pointer}
+.nyx-c:hover{background:#F5F9FC}
+.nyx-w{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 18px;border:1px solid #A8C4DD;border-radius:8px;background:#FFFFFF;color:#1A3A5C;font-size:14px;line-height:1.25;font-weight:600;letter-spacing:-.005em;text-align:center;text-decoration:none}
+.nyx-w svg{width:14px;height:14px}
+.nyx-w:hover{background:#F5F9FC}
+.nyx-z{justify-self:center;min-height:40px;padding:8px 18px;border:0;border-radius:8px;background:none;color:#2B5F8B;font:inherit;font-size:14px;line-height:1.25;font-weight:600;cursor:pointer}
+.nyx-z:hover{background:#F5F9FC}
+.nyx-b:focus-visible,.nyx-r:focus-visible,.nyx-c:focus-visible,.nyx-w:focus-visible,.nyx-z:focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #2B5F8B}
+
+/* ③ 자료 목록 사이 카드(넣는 때는 법무 확인 뒤) */
+.nyx-l{margin:0 0 16px;padding:16px 18px;border-left:4px solid #1A3A5C}
+.nyx-l .nyx-h{font-size:18px}
+@media (min-width:721px){
+  .nyx-l{grid-template-columns:36px 1fr auto;column-gap:16px;row-gap:10px;align-items:center}
+  .nyx-l .nyx-f{grid-column:2/4}
+}
+@media print{.nyx-l{display:none}}
+</style>
+<script type="text/html" id="nyxDlAfterTpl">
+<div class="nyx-done" role="status">
+<span class="nyx-k"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+<h2 class="nyx-t"><span>자료가 새 창으로 열렸습니다</span></h2>
+<div class="nyx-x">
+<p class="nyx-p">무료 단원의 기본 문제편과 해설편은 <span class="nyx-nw">등록 없이</span> 받을 수 있습니다.</p>
+<p class="nyx-p">그 밖의 자료(같은 단원의 개념요약·심화·킬러 포함)&#x2060;는 <span class="nyx-nw">이메일 등록 후</span> 무료로 받을 수 있습니다(만 14세 이상).</p>
+</div>
+<button type="button" class="nyx-b nyx-e">이메일 등록하고 전체 받기</button>
+<a class="nyx-w" data-nyx="dl_after" href="https://neoya.kr/?utm_source=free&amp;utm_medium=owned&amp;utm_campaign=beta2611_stu&amp;utm_content=dl_after" target="_blank" rel="noopener">너야 무료로 시작하기<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="nyx-a">(새 창에서 열림)</span></a>
+<p class="nyx-f">이메일 등록은 너야 가입이 아닙니다. 너야에 가입하지 않아도 자료는 그대로 받을 수 있습니다. 너야는 정식 출시 때 유료 요금제를 도입할 예정입니다.</p>
+<button type="button" class="nyx-z">닫기</button>
+</div>
+</script>
 </head>
 <body>
 <a href="#main" class="skip-to-content">본문 바로가기</a>
@@ -326,6 +392,7 @@
     var b = e.target.closest('.dl'); if(!b) return;
     var href=b.getAttribute('data-href'), mat=b.getAttribute('data-mat'), cat=b.getAttribute('data-cat'), free=b.getAttribute('data-free')==='1';
     var lead=getLead();
+    if(free && !(lead && lead.done)){ startDownload(href); nyxDlAfter(href); return; }  // 받은 직후 너야 안내(아래 nyx 묶음) · 자료는 지금처럼 이 처리 안에서 새 창
     if(free){ if(lead&&lead.done) logLead(lead.email,lead.grade,lead.interest,mat+'#sample'); startDownload(href); return; }
     if(lead && lead.done){ logLead(lead.email, lead.grade, lead.interest, mat); startDownload(href); return; }
     openModal(href, mat, cat);
@@ -334,6 +401,7 @@
   // 모달
   var modalBg=document.getElementById('modalBg');
   function openModal(href, mat, cat){
+    nyxReset();  // 받은 직후 안내가 떠 있었으면 등록 창 원래 내용으로 되돌림
     pending={href:href, mat:mat};
     document.getElementById('fErr').textContent='';
     var sel=document.getElementById('fInterest');
@@ -361,6 +429,60 @@
 
   var hookCtaEl=document.getElementById('hookCta');
   if(hookCtaEl){ hookCtaEl.onclick=function(){ openModal(null, 'hook_cta', cur==='전체'?'':cur); }; }
+
+  // ── 받은 직후 너야 안내 · 무료 학습자료 → 너야 링크 고침(멘토링 2회차 후속 D1 · 2026-11-29 · DEV · 개발(D04)) ──
+  // 이번 주 무료 표본을 받은 직후, 등록 창 틀 안에 너야로 이어지는 안내를 한 번 띄운다(새 요소는 등록 창 안에서만 생김).
+  // 조각 = DSGN r7 free_next_step ②(위 nyxDlAfterTpl · 글자는 MKT 문안 r5 3-3 그대로) · 띄우는 조건 = 무료 학습자료 인계서 6절 다(사인오프 조건 ①~③).
+  // 조건(셋 다): 받은 항목 sample:true · 종류 문제편 또는 해설편 · 단원 이름이 「· 기본」으로 끝남. 등록한 분께는 띄우지 않고 한 방문에 한 번만.
+  // 더 좁힘: 받침말 1(「기본 문제편과 해설편은 등록 없이」)이 사실일 때만 — 같은 단원 · 기본의 문제편과 해설편이 둘 다 표본이어야 띄움.
+  // 새로 보내거나 남기는 값 없음(누름 기록 · 합계 · 브라우저 보관 0). 자료를 여는 방식(누른 그 처리 안에서 새 창)은 그대로.
+  var nyxShown = false;
+  function nyxItem(href){ for(var i=0;i<ALL.length;i++){ if(ALL[i].download===href) return ALL[i]; } return null; }
+  function nyxOk(f){
+    if (!(f && f.sample && (f.type==='문제편' || f.type==='해설편') && parseUnit(f.unit).diff==='기본')) return false;
+    var b = parseUnit(f.unit).base, t = {};
+    ALL.forEach(function(x){ var u = parseUnit(x.unit); if (x.sample && x.category===f.category && x.subject===f.subject && u.base===b && u.diff==='기본') t[x.type] = 1; });
+    return !!(t['문제편'] && t['해설편']);
+  }
+  // 사인오프 조건 ② — 받침말 2의 괄호를 표본 카드에 실제로 있는 파일로 맞춘다(인계서 6절 코드 그대로)
+  function nyxExtras(f){
+    var b = parseUnit(f.unit).base, has = {};
+    ALL.forEach(function(x){
+      if (x.category !== f.category || x.subject !== f.subject) return;
+      var u = parseUnit(x.unit);
+      if (u.base !== b) return;
+      if (x.type === '개념요약') has['개념요약'] = 1;
+      else if (u.diff === '심화' || u.diff === '킬러') has[u.diff] = 1;
+    });
+    var parts = ['개념요약', '심화', '킬러'].filter(function(k){ return has[k]; });
+    return parts.length ? '(같은 단원의 ' + parts.join('·') + ' 포함)\u2060' : '';
+  }
+  function nyxReset(){
+    var m = modalBg.querySelector('.modal'), d = m.querySelector('.nyx-done');
+    if (d) m.removeChild(d);
+    m.classList.remove('nyx-on');
+    [].forEach.call(m.children, function(el){ if (el.hasAttribute('data-nyx-hid')) { el.style.display = el.getAttribute('data-nyx-hid'); el.removeAttribute('data-nyx-hid'); } });
+  }
+  function nyxDlAfter(href){
+    if (nyxShown) return;
+    var f = nyxItem(href), tpl = document.getElementById('nyxDlAfterTpl');
+    if (!nyxOk(f) || !tpl) return;
+    nyxShown = true;
+    nyxReset();
+    var m = modalBg.querySelector('.modal'), box = document.createElement('div');
+    box.innerHTML = tpl.textContent;
+    var p2 = [].filter.call(box.querySelectorAll('.nyx-p'), function(p){ return p.textContent.indexOf('그 밖의 자료(') === 0; })[0];
+    if (p2) p2.firstChild.nodeValue = p2.firstChild.nodeValue.replace('(같은 단원의 개념요약·심화·킬러 포함)\u2060', nyxExtras(f));
+    var d = box.querySelector('.nyx-done'); if (!d) return;
+    [].forEach.call(m.children, function(el){ if (!el.classList.contains('x')) { el.setAttribute('data-nyx-hid', el.style.display || ''); el.style.display = 'none'; } });
+    m.appendChild(d);
+    m.classList.add('nyx-on');
+    pending = null;
+    d.querySelector('.nyx-e').onclick = function(){ openModal(null, '', f.category || ''); };  // 큰 단추 = 등록 창 열기(받을 자료 없음 · 띠 단추와 같은 흐름)
+    d.querySelector('.nyx-z').onclick = closeModal;
+    modalBg.classList.add('on');
+    setTimeout(function(){ var x = document.getElementById('modalClose'); if (x) x.focus(); }, 60);
+  }
 
   (function load(){
     // 자료 목록 = Vercel 호스팅 매니페스트(same-origin).
