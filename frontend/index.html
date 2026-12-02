@@ -222,7 +222,7 @@ button.nyx-b{width:100%;border:0;font-family:inherit;cursor:pointer}
   <div class="wrap">
     <span class="logo"><svg viewBox="0 -4 32 36"><circle cx="10" cy="0.6" r="2.4" fill="#fff"/><path d="M2 13c4 0 4-6 8-6s4 6 8 6 4-6 8-6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 21c4 0 4-5 8-5s4 5 8 5 4-5 8-5" stroke="#A8C4DD" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>너야 NEOYA</span>
     <h1>교육자료 배포 시스템</h1>
-    <p>수능·내신 무료 학습자료 · 원클릭 다운로드 · 매주 새 단원 업데이트</p>
+    <p>수능·내신 무료 학습자료 · 원클릭 다운로드</p>
     <p class="tag">"오늘의 한 물결도, 너야."</p>
   </div>
 </header>
@@ -236,7 +236,7 @@ button.nyx-b{width:100%;border:0;font-family:inherit;cursor:pointer}
 
 <main id="main"><div class="wrap">
   <div id="hook" class="hook" style="display:none">
-    <div>🎁 <b>이번 주 무료 단원</b>은 회원가입 없이 바로 받으세요 — 나머지 <b>전 과목·전 단원</b>도 이메일 하나면 <b>100% 무료</b>. 매주 <b>새 단원</b>이 차곡차곡 쌓입니다.</div>
+    <div>🎁 <b>무료 단원</b>은 회원가입 없이 바로 받으세요 — 나머지 <b>전 과목·전 단원</b>도 이메일 하나면 <b>100% 무료</b>(만 14세 이상).</div>
     <button class="cta" id="hookCta">무료로 전체 열기 →</button>
   </div>
   <div id="state" class="state">너야 학습자료를 불러오는 중입니다…<br/><span style="font-size:.82rem">최초 접속 시 5~10초 정도 소요될 수 있습니다.</span></div>
@@ -354,7 +354,7 @@ button.nyx-b{width:100%;border:0;font-family:inherit;cursor:pointer}
         +'<span class="fh-cat">'+esc(cat0)+'</span>'
         +'<span class="fh-name">'+esc(subj0)+'</span>'
         +'<span class="fh-count">'+uKeys.length+'개 단원</span>'
-        +(subjFree?'<span class="fh-free">🎁 이번 주 무료</span>':'')
+        +(subjFree?'<span class="fh-free">🎁 무료 단원 포함</span>':'')
         +'<span class="fh-chev">▾</span></button>';
       var body=document.createElement('div'); body.className='folder-b';
       var g=document.createElement('div'); g.className='ugrid';
@@ -369,7 +369,7 @@ button.nyx-b{width:100%;border:0;font-family:inherit;cursor:pointer}
         var html='<div class="subj">'+esc(cat0)+' · '+esc(subj0)+'</div>'
           +'<div class="unit">'+esc(ub)+'</div>'
           +(topic?'<div class="topic">'+esc(topic)+'</div>':'')
-          +(free?'<span class="badge free">🎁 이번 주 무료 단원</span>':'<span class="badge lock">🔒 무료 회원 전용</span>');
+          +(free?'<span class="badge free">🎁 무료 단원</span>':'<span class="badge lock">🔒 무료 회원 전용</span>');
         if(concept){ html+='<div class="crow"><span class="clab">📘 개념요약</span>'+dlBtn(concept, matBase, '개념요약', cat0)+'</div>'; }
         dorder.forEach(function(d){
           var slot=diffs[d]; if(!slot) return;
